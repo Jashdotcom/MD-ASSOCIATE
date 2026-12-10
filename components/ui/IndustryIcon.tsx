@@ -9,6 +9,9 @@ import {
   Zap,
   Cog,
   Briefcase,
+  Tag,
+  Pill,
+  Factory,
 } from "lucide-react";
 import type { IndustryIconName } from "@/data/industries";
 
@@ -22,6 +25,9 @@ const iconMap = {
   Zap,
   Cog,
   Briefcase,
+  Tag,
+  Pill,
+  Factory,
 };
 
 export default function IndustryIcon({

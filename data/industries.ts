@@ -7,7 +7,10 @@ export type IndustryIconName =
   | "Wrench"
   | "Zap"
   | "Cog"
-  | "Briefcase";
+  | "Briefcase"
+  | "Tag"
+  | "Pill"
+  | "Factory";
 
 export interface IndustryItem {
   id: string;
@@ -79,5 +82,26 @@ export const industries: IndustryItem[] = [
     iconName: "Briefcase",
     description:
       "Full-charge bookkeeping, payroll management, TDS, and tax compliance tailored to growing MSME service providers.",
+  },
+  {
+    id: "garment-industries",
+    name: "Garment Industries",
+    iconName: "Tag",
+    description:
+      "Bookkeeping, payroll management, GST compliance, and statutory reporting support for garment manufacturing and apparel businesses.",
+  },
+  {
+    id: "pharmaceutical-industries",
+    name: "Pharmaceutical Industries",
+    iconName: "Pill",
+    description:
+      "Accounting, bookkeeping, payroll, taxation, and statutory compliance support tailored to pharmaceutical and medical businesses.",
+  },
+  {
+    id: "oil-gas-industries",
+    name: "Oil & Gas Industries",
+    iconName: "Factory",
+    description:
+      "Bookkeeping, GST compliance, payroll, and statutory reporting support for oil and gas operations, with sector-focused financial management.",
   },
 ];
