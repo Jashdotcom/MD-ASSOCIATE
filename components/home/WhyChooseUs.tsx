@@ -1,98 +1,88 @@
 import React from "react";
-import { UserCheck, Clock, Compass, MessageSquareQuote, HeartHandshake } from "lucide-react";
+import Image from "next/image";
+import {
+  Building2,
+  Layers,
+  ShieldCheck,
+  GitCompareArrows,
+  Laptop,
+  SlidersHorizontal,
+} from "lucide-react";
+import { companyData } from "@/data/company";
+
+const iconMap = {
+  Building2,
+  Layers,
+  ShieldCheck,
+  GitCompareArrows,
+  Laptop,
+  SlidersHorizontal,
+};
 
 export default function WhyChooseUs() {
-  const points = [
-    {
-      title: "Personalized Attention",
-      description:
-        "Direct engagement with partner-level Chartered Accountants, ensuring your specific business requirements receive nuanced, dedicated focus.",
-      icon: UserCheck,
-      number: "01",
-    },
-    {
-      title: "Timely Compliance",
-      description:
-        "Proactive statutory tracking preventing last-minute filing bottlenecks, penal liabilities, and regulatory notices.",
-      icon: Clock,
-      number: "02",
-    },
-    {
-      title: "Practical Advisory",
-      description:
-        "Commercial solutions that bridge complex Indian tax codes with real-world business growth and cash flow optimization.",
-      icon: Compass,
-      number: "03",
-    },
-    {
-      title: "Transparent Communication",
-      description:
-        "Clear, jargon-free counsel with absolute clarity on scope, statutory deliverables, and regulatory timelines.",
-      icon: MessageSquareQuote,
-      number: "04",
-    },
-    {
-      title: "Long-Term Relationships",
-      description:
-        "Serving as enduring financial custodians through every growth milestone, from initial registration to scaling enterprises.",
-      icon: HeartHandshake,
-      number: "05",
-    },
-  ];
-
   return (
-    <section className="py-20 sm:py-28 bg-ivory border-b border-borderLight">
+    <section className="py-6 md:py-24 bg-white border-b border-borderLight">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Header */}
-        <div className="max-w-3xl mb-16 space-y-3">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold block">
-            OUR CORE VALUES
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-navy tracking-tight text-balance">
-            Why Choose Us
-          </h2>
-          <p className="text-base sm:text-lg text-charcoal/80 font-light max-w-2xl">
-            A distinctive approach to accounting and financial governance anchored in technical rigor and dedicated partnership.
-          </p>
-        </div>
-
-        {/* 5-item Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {points.map((point, index) => {
-            const Icon = point.icon;
-            const isLastOnLg = index === 4;
-
-            return (
-              <div
-                key={point.title}
-                className={`p-8 rounded bg-beige/30 border border-borderLight hover:border-gold/50 hover:bg-beige/50 transition-all duration-300 flex flex-col justify-between ${
-                  isLastOnLg ? "md:col-span-2 lg:col-span-1" : ""
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-10 h-10 rounded bg-ivory border border-borderLight flex items-center justify-center text-navy shadow-sm">
-                      <Icon className="w-5 h-5 text-gold" />
-                    </div>
-                    <span className="font-mono text-xs text-mutedText/50 font-medium">
-                      {point.number}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-xl font-semibold text-navy mb-3">
-                    {point.title}
-                  </h3>
-
-                  <p className="text-sm text-charcoal/70 leading-relaxed font-light">
-                    {point.description}
-                  </p>
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-10 lg:gap-14 items-center">
+          {/* Left Column: Visual */}
+          <div className="lg:col-span-5">
+            <div className="relative">
+              <div className="relative aspect-[2/1] md:aspect-[4/3] w-full overflow-hidden rounded-md bg-navy border border-borderLight shadow-md">
+                <Image
+                  src="/images/why-choose-workspace.jpg"
+                  alt="Organized financial statements and accounting workspace at MD & ASSOCIATE"
+                  fill
+                  quality={80}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
               </div>
-            );
-          })}
-        </div>
 
+              <div className="mt-2.5 md:mt-4 p-3 md:p-5 rounded-md bg-ice border border-borderLight border-l-4 border-l-brand">
+                <p className="text-[11px] md:text-xs uppercase tracking-[0.2em] text-brand-dark font-semibold mb-1 md:mb-1.5">
+                  Built for MSMEs
+                </p>
+                <p className="text-xs sm:text-sm text-charcoal leading-snug sm:leading-relaxed">
+                  {companyData.positioning}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Heading & 6 Points */}
+          <div className="lg:col-span-7 space-y-4 md:space-y-8">
+            <div className="space-y-1.5 md:space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-dark block">
+                Why Choose MD &amp; ASSOCIATE
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-semibold text-navy leading-tight text-balance">
+                Practical Financial Support. Built Around Your Business.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 md:gap-5">
+              {companyData.whyChooseUs.map((item) => {
+                const Icon = iconMap[item.iconName] || ShieldCheck;
+                return (
+                  <div
+                    key={item.title}
+                    className="p-3 md:p-5 rounded-md bg-ice border border-borderLight hover:border-brand/70 transition-colors space-y-1.5 md:space-y-2.5"
+                  >
+                    <div className="w-7 h-7 md:w-9 md:h-9 rounded bg-white border border-borderLight flex items-center justify-center text-brand-dark">
+                      <Icon className="w-3.5 h-3.5 md:w-4 md:h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-serif text-sm leading-snug md:text-lg font-semibold text-navy">
+                      {item.title}
+                    </h3>
+                    <p className="text-[11px] sm:text-sm text-charcoal/80 leading-snug">
+                      {item.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

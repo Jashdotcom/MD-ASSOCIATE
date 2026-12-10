@@ -1,58 +1,83 @@
-export interface Industry {
+export type IndustryIconName =
+  | "Store"
+  | "ShoppingCart"
+  | "Clapperboard"
+  | "Shirt"
+  | "Fuel"
+  | "Wrench"
+  | "Zap"
+  | "Cog"
+  | "Briefcase";
+
+export interface IndustryItem {
   id: string;
   name: string;
-  subtitle: string;
+  iconName: IndustryIconName;
   description: string;
-  focusAreas: string[];
 }
 
-export const industries: Industry[] = [
+export const industries: IndustryItem[] = [
   {
-    id: "startups",
-    name: "Startups",
-    subtitle: "Agile Financial Foundations",
+    id: "wholesale-retail",
+    name: "Wholesale & Retail",
+    iconName: "Store",
     description:
-      "Assisting early-stage ventures with entity incorporation, founder equity structuring, cap-table compliance, and cash burn monitoring.",
-    focusAreas: ["Incorporation & DPIIT", "Tax Holiday Advisory", "Investor-Ready Books"],
+      "End-to-end bookkeeping, high-volume billing records, GST compliance, and periodic reporting for wholesale and retail enterprises.",
   },
   {
-    id: "smes",
-    name: "SMEs",
-    subtitle: "Operational Scale & Governance",
+    id: "e-commerce",
+    name: "E-Commerce",
+    iconName: "ShoppingCart",
     description:
-      "Strengthening established small & medium enterprises with robust internal controls, timely GST/TDS filings, and proactive tax planning.",
-    focusAreas: ["Working Capital CMA", "Internal Controls", "Direct & Indirect Tax"],
+      "Accounting, GST return support, and multi-vendor e-commerce payment reconciliations suited to online sellers.",
   },
   {
-    id: "professionals",
-    name: "Professionals",
-    subtitle: "Doctors, Lawyers, Consultants & Creators",
+    id: "media-film-production",
+    name: "Media & Film Production",
+    iconName: "Clapperboard",
     description:
-      "Optimizing presumptive taxation (Section 44ADA), advance tax calculations, GST applicability, and compliant asset growth.",
-    focusAreas: ["Presumptive Taxation", "Expense Optimization", "Personal Tax Filing"],
+      "Project-based media production billing, vendor tracking, payroll, and compliance support across production schedules.",
   },
   {
-    id: "entrepreneurs",
-    name: "Entrepreneurs",
-    subtitle: "Visionary Business Builders",
+    id: "garments-apparel",
+    name: "Garments & Apparel",
+    iconName: "Shirt",
     description:
-      "Serving as an objective financial sounding board for business model validation, capital allocation, and regulatory risk mitigation.",
-    focusAreas: ["Entity Structuring", "Commercial Advisory", "Statutory Safeguards"],
+      "Structured financial record-keeping, GST compliance, and operational accounting tailored to garments and apparel businesses.",
   },
   {
-    id: "individuals",
-    name: "High-Net-Worth Individuals",
-    subtitle: "Wealth Preservation & Tax Clarity",
+    id: "offshore-oil-gas",
+    name: "Offshore Oil & Gas",
+    iconName: "Fuel",
     description:
-      "Personalized tax computation, capital gains management across equity and real estate, and long-term estate compliance.",
-    focusAreas: ["Capital Gains Planning", "NRI / Foreign Asset Reporting", "Personal Filings"],
+      "Organized accounting, compliance tracking, and periodic financial reporting grounded in sector experience.",
   },
   {
-    id: "growing-businesses",
-    name: "Growing Businesses",
-    subtitle: "Cross-Stage Scaling & Transition",
+    id: "hardware-trade",
+    name: "Hardware Trade",
+    iconName: "Wrench",
     description:
-      "Supporting businesses transitioning to higher turnover brackets with comprehensive audit readiness, ERP reconciliations, and strategic counsel.",
-    focusAreas: ["Statutory Audit Readiness", "MIS Automation", "Corporate Governance"],
+      "Wholesale and retail hardware trade accounting, including nuts and bolts distribution, GST filings, and ledger reconciliation.",
+  },
+  {
+    id: "electrical-equipment-manufacturing-repair",
+    name: "Electrical Equipment Manufacturing & Repair",
+    iconName: "Zap",
+    description:
+      "Accounting, payroll, and statutory compliance support structured for electrical equipment manufacturing and repair operations.",
+  },
+  {
+    id: "industrial-steam-accessories-valves-distribution",
+    name: "Industrial Steam Accessories & Valves Distribution",
+    iconName: "Cog",
+    description:
+      "Reliable bookkeeping, GST compliance, and financial operations management for industrial distribution businesses.",
+  },
+  {
+    id: "service-businesses",
+    name: "Service Businesses",
+    iconName: "Briefcase",
+    description:
+      "Full-charge bookkeeping, payroll management, TDS, and tax compliance tailored to growing MSME service providers.",
   },
 ];

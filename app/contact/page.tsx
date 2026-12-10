@@ -1,242 +1,125 @@
-"use client";
+import React from "react";
+import type { Metadata } from "next";
+import { Phone, MapPin } from "lucide-react";
+import { companyData } from "@/data/company";
+import ContactForm from "@/components/contact/ContactForm";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Phone, Mail, MapPin, MessageSquare, Clock, Send, CheckCircle2 } from "lucide-react";
-import { firmData } from "@/data/firm";
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Contact MD & ASSOCIATE. Reach Mitesh Lad (+91 75069 75815) or Divya Mistry (+91 88791 21125) for accounting, payroll, and compliance support.",
+};
 
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service: "Taxation Advisory",
-    message: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Front-end only demonstration as requested
-    setSubmitted(true);
-  };
-
   return (
-    <div className="py-20 sm:py-28 bg-ivory">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-mutedText hover:text-navy transition-colors mb-6"
-          >
-            <ArrowLeft className="w-4 h-4 text-gold" />
-            <span>Back to Home</span>
-          </Link>
-
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-gold block mb-2">
-            ENGAGE WITH US
-          </span>
-          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-navy mb-4">
-            Book a Consultation
-          </h1>
-          <p className="text-base sm:text-lg text-charcoal/80 max-w-2xl font-light">
-            Connect directly with our founding partners to discuss your taxation, audit, or business advisory needs.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left: Contact Info (5 cols) */}
-          <div className="lg:col-span-5 space-y-8 bg-beige/40 p-8 sm:p-10 rounded border border-borderLight">
-            <div>
-              <h2 className="font-serif text-2xl font-semibold text-navy mb-4">
-                Office Information
-              </h2>
-              <p className="text-sm text-charcoal/70 leading-relaxed font-light">
-                Our practice is situated in Andheri East, Mumbai, easily accessible for scheduled in-person consultations.
-              </p>
-            </div>
-
-            <div className="space-y-5 text-sm text-charcoal/80">
-              <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-navy font-semibold text-xs uppercase tracking-wider mb-1">
-                    Mumbai Office
-                  </strong>
-                  <span>{firmData.contact.address.full}</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-navy font-semibold text-xs uppercase tracking-wider mb-1">
-                    Direct Line
-                  </strong>
-                  <a href={`tel:${firmData.contact.phoneRaw}`} className="hover:text-gold transition-colors">
-                    {firmData.contact.phone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-navy font-semibold text-xs uppercase tracking-wider mb-1">
-                    Email Correspondence
-                  </strong>
-                  <a href={`mailto:${firmData.contact.email}`} className="hover:text-gold transition-colors">
-                    {firmData.contact.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-navy font-semibold text-xs uppercase tracking-wider mb-1">
-                    Working Hours
-                  </strong>
-                  <span>{firmData.contact.workingHours}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-borderLight">
-              <a
-                href={firmData.contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded bg-[#25D366]/10 text-[#128C7E] hover:bg-[#25D366]/20 font-medium text-xs uppercase tracking-wider transition-colors border border-[#25D366]/30"
-              >
-                <MessageSquare className="w-4 h-4 text-[#25D366]" />
-                <span>Message via WhatsApp</span>
-              </a>
-            </div>
+    <div className="bg-ice">
+      <section className="py-6 md:py-20 bg-white border-b border-borderLight">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3 md:space-y-6">
+          <div className="max-w-3xl space-y-2 md:space-y-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-dark block">
+              Contact Us
+            </span>
+            <h1 className="font-serif text-2xl sm:text-3xl md:text-5xl font-semibold text-navy leading-tight">
+              Get in Touch With MD &amp; ASSOCIATE
+            </h1>
+            <p className="text-xs sm:text-base md:text-lg text-charcoal/85 leading-relaxed">
+              Tell us about your business requirements. Our team will help you understand the accounting and financial support you may need.
+            </p>
           </div>
+        </div>
+      </section>
 
-          {/* Right: Consultation Form (7 cols) */}
-          <div className="lg:col-span-7 bg-ivory p-8 sm:p-10 rounded border border-borderLight shadow-sm">
-            {submitted ? (
-              <div className="py-12 text-center space-y-4">
-                <div className="w-12 h-12 rounded-full bg-beige border border-gold flex items-center justify-center text-gold mx-auto">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <h3 className="font-serif text-2xl font-semibold text-navy">
-                  Inquiry Received
-                </h3>
-                <p className="text-sm text-charcoal/70 max-w-md mx-auto leading-relaxed">
-                  Thank you for reaching out to Mehta & Shah. One of our partners will review your requirements and respond within 24 business hours.
+      <section className="py-6 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-10 lg:gap-12 items-start">
+          {/* Left: Partner Contacts */}
+          <div className="lg:col-span-5 space-y-3 md:space-y-6">
+            <div className="bg-white rounded-md p-3.5 md:p-7 border border-borderLight shadow-sm space-y-3 md:space-y-5">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-dark block">
+                  {companyData.name}
+                </span>
+                <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-navy mt-0.5 md:mt-1">
+                  Partner Contact Details
+                </h2>
+                <p className="text-xs sm:text-sm text-charcoal/80 mt-1 md:mt-2 leading-relaxed sm:leading-relaxed">
+                  Click either number below to call directly from your phone or calling application.
                 </p>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="mt-4 text-xs font-semibold uppercase tracking-wider text-gold hover:underline"
-                >
-                  Send another inquiry
-                </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <h3 className="font-serif text-2xl font-semibold text-navy mb-1">
-                    Request an Initial Discussion
-                  </h3>
-                  <p className="text-xs text-mutedText">
-                    Please provide an overview of your requirements.
-                  </p>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
-                      Your Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Vikram Singhania"
-                      className="w-full px-4 py-3 rounded bg-white border border-borderLight text-charcoal text-sm focus:outline-none focus:ring-1 focus:ring-gold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. vikram@company.com"
-                      className="w-full px-4 py-3 rounded bg-white border border-borderLight text-charcoal text-sm focus:outline-none focus:ring-1 focus:ring-gold"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
-                      Phone Number *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+91 98765 XXXXX"
-                      className="w-full px-4 py-3 rounded bg-white border border-borderLight text-charcoal text-sm focus:outline-none focus:ring-1 focus:ring-gold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
-                      Area of Inquiry *
-                    </label>
-                    <select
-                      value={formData.service}
-                      onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      className="w-full px-4 py-3 rounded bg-white border border-borderLight text-charcoal text-sm focus:outline-none focus:ring-1 focus:ring-gold"
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-1 gap-2.5 md:gap-3.5">
+                {companyData.partnerContacts.map((contact) => (
+                  <div
+                    key={contact.name}
+                    className="p-3 md:p-4 rounded bg-ice-light border border-borderLight space-y-1 md:space-y-1.5"
+                  >
+                    <span className="text-[10px] md:text-[11px] font-semibold uppercase tracking-wider text-brand-dark block">
+                      {contact.role}
+                    </span>
+                    <h3 className="font-serif text-base md:text-xl font-semibold text-navy">
+                      {contact.name}
+                    </h3>
+                    <a
+                      href={contact.phoneHref}
+                      className="inline-flex items-center gap-1.5 md:gap-2 py-0.5 md:py-0 text-xs sm:text-sm font-semibold text-navy hover:text-brand-dark transition-colors tabular-nums"
                     >
-                      <option>Direct & Indirect Taxation</option>
-                      <option>Audit & Assurance</option>
-                      <option>GST Advisory & Compliance</option>
-                      <option>Accounting & Bookkeeping</option>
-                      <option>Business Advisory & Entity Setup</option>
-                      <option>Corporate & Regulatory Compliance</option>
-                      <option>Financial Advisory & Valuation</option>
-                    </select>
+                      <Phone className="w-3.5 h-3.5 md:w-4 md:h-4 text-brand-dark shrink-0" />
+                      <span>{contact.phone}</span>
+                    </a>
+                  </div>
+                ))}
+              </div>
+
+              {/* Office Address */}
+              <div className="pt-3 md:pt-4 border-t border-borderLight">
+                <div className="p-3.5 md:p-4 rounded bg-ice-light border border-borderLight flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-brand-dark shrink-0 mt-1" />
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-dark block">
+                      Office Address
+                    </span>
+                    <address className="not-italic text-sm text-navy font-medium leading-relaxed">
+                      {companyData.officeAddress.lines.map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </address>
                   </div>
                 </div>
+              </div>
 
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
-                    Message / Business Context *
-                  </label>
-                  <textarea
-                    rows={4}
-                    required
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Briefly describe your entity type, industry, or specific compliance inquiry..."
-                    className="w-full px-4 py-3 rounded bg-white border border-borderLight text-charcoal text-sm focus:outline-none focus:ring-1 focus:ring-gold"
-                  />
+              {/* Render optional confirmed contact details automatically when added in data/company.ts */}
+              {(companyData.optionalContact.email ||
+                companyData.optionalContact.workingHours) && (
+                <div className="pt-4 border-t border-borderLight space-y-2 text-sm text-charcoal">
+                  {companyData.optionalContact.email && (
+                    <p>
+                      <strong className="text-navy">Email:</strong>{" "}
+                      <a
+                        href={`mailto:${companyData.optionalContact.email}`}
+                        className="hover:text-brand-dark underline"
+                      >
+                        {companyData.optionalContact.email}
+                      </a>
+                    </p>
+                  )}
+                  {companyData.optionalContact.workingHours && (
+                    <p>
+                      <strong className="text-navy">Hours:</strong>{" "}
+                      {companyData.optionalContact.workingHours}
+                    </p>
+                  )}
                 </div>
+              )}
+            </div>
+          </div>
 
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded bg-navy text-ivory text-sm font-semibold tracking-wide hover:bg-charcoal transition-colors shadow-sm"
-                >
-                  <span>Submit Consultation Request</span>
-                  <Send className="w-4 h-4 text-gold" />
-                </button>
-              </form>
-            )}
+          {/* Right: Contact Form */}
+          <div className="lg:col-span-7">
+            <ContactForm />
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

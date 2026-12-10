@@ -1,64 +1,55 @@
-export interface Partner {
+export interface PartnerProfile {
   id: string;
   name: string;
-  prefix: string;
-  title: string;
-  qualification: string;
-  experience: string;
-  specializations: string[];
-  bio: string;
-  detailedBio?: string[];
-  image: string;
-  imageAlt: string;
-  linkedin?: string;
-  email?: string;
+  initials: string;
+  designation: string;
+  education: string[];
+  totalExperience: string;
+  coreExperience: string;
+  industryExperience: string[];
+  mobile: string;
+  mobileHref: string;
+  summary: string;
 }
 
-export const partners: Partner[] = [
+export const partners: PartnerProfile[] = [
   {
-    id: "arjun-mehta",
-    name: "Arjun Mehta",
-    prefix: "CA",
-    title: "Founding Partner",
-    qualification: "Chartered Accountant",
-    experience: "9+ Years",
-    specializations: [
-      "Direct & Indirect Taxation",
-      "GST Advisory",
-      "Business Advisory",
-      "Corporate Compliance",
+    id: "mitesh-lad",
+    name: "Mitesh Lad",
+    initials: "ML",
+    designation: "Accounting & Finance Professional",
+    education: ["B.Com.", "Diploma in Accounting"],
+    totalExperience: "17 years of total experience",
+    coreExperience: "6 years of core professional accounting practice",
+    industryExperience: [
+      "Garments & Apparel",
+      "Offshore Oil & Gas",
+      "E-Commerce",
+      "Media & Film Production",
+      "Wholesale/Retail Hardware (Nuts & Bolts)",
     ],
-    bio: "CA Arjun Mehta is a Chartered Accountant with extensive experience in taxation, GST advisory, and business consulting. He works closely with businesses and entrepreneurs to simplify complex financial and regulatory matters and help them make informed decisions.",
-    detailedBio: [
-      "CA Arjun Mehta brings over 9 years of comprehensive experience across corporate taxation, indirect tax frameworks, and strategic advisory. He has successfully represented enterprises before statutory authorities and structured tax-efficient business operations.",
-      "His approach combines rigorous technical scrutiny with commercial practicality, ensuring clients remain fully compliant while optimizing capital efficiency and regulatory exposure.",
-    ],
-    image: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Portrait of CA Arjun Mehta, Founding Partner at Mehta & Shah",
-    linkedin: "https://linkedin.com/company/mehta-shah-ca",
-    email: "arjun.mehta@mehtashahca.com",
+    mobile: "+91 75069 75815",
+    mobileHref: "tel:+917506975815",
+    summary:
+      "Brings 17 years of overall professional experience, including 6 years in core professional accounting practice, supporting businesses across garments, offshore oil & gas, e-commerce, media production, and hardware trade.",
   },
   {
-    id: "riya-shah",
-    name: "Riya Shah",
-    prefix: "CA",
-    title: "Founding Partner",
-    qualification: "Chartered Accountant",
-    experience: "7+ Years",
-    specializations: [
-      "Audit & Assurance",
-      "Accounting & Financial Reporting",
-      "Compliance",
-      "Advisory",
+    id: "divya-mistry",
+    name: "Divya Mistry",
+    initials: "DM",
+    designation: "Accounting & Finance Professional",
+    education: ["B.Com.", "Inter CA (CA Final Candidate)"],
+    totalExperience: "7 years of total experience",
+    coreExperience: "3 years of core professional accounting practice",
+    industryExperience: [
+      "Electrical Equipment Manufacturing & Repair",
+      "E-Commerce",
+      "Industrial Steam Accessories & Valves Distribution",
+      "Wholesale/Retail Hardware Trade",
     ],
-    bio: "CA Riya Shah is a Chartered Accountant specializing in audit, assurance, accounting, and regulatory compliance. She focuses on delivering accurate, practical, and transparent financial solutions tailored to the needs of growing businesses.",
-    detailedBio: [
-      "CA Riya Shah possesses over 7 years of specialized expertise in statutory audits, internal control frameworks, and financial reporting standards (Ind AS / AS).",
-      "Her analytical precision and structured audit methodology help fast-growing organizations instill robust financial discipline and maintain uncompromising transparency with stakeholders.",
-    ],
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Portrait of CA Riya Shah, Founding Partner at Mehta & Shah",
-    linkedin: "https://linkedin.com/company/mehta-shah-ca",
-    email: "riya.shah@mehtashahca.com",
+    mobile: "+91 88791 21125",
+    mobileHref: "tel:+918879121125",
+    summary:
+      "Brings 7 years of overall professional experience, including 3 years in core professional accounting practice, supporting businesses across electrical equipment manufacturing and repair, e-commerce, industrial distribution, and hardware trade.",
   },
 ];

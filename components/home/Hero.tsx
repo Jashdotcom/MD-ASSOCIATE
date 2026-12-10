@@ -1,129 +1,131 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowRight, ShieldCheck, Award } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Phone } from "lucide-react";
+import { companyData } from "@/data/company";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ivory pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28 border-b border-borderLight">
-      {/* Subtle background architectural watermark or grain */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#10212B_1px,transparent_1px)] [background-size:24px_24px]" />
+    <section className="relative overflow-hidden bg-navy-hero text-white pt-4 pb-6 md:pt-14 md:pb-20 lg:pt-16 lg:pb-24 border-b-4 border-brand">
+      <div className="absolute inset-0 opacity-[0.06] pointer-events-none bg-[radial-gradient(#00A0E3_1px,transparent_1px)] [background-size:24px_24px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
-          {/* Left Column: Editorial Text (7 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 space-y-8"
-          >
-            {/* Small Eyebrow */}
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-sm bg-beige border border-borderLight">
-              <span className="w-2 h-2 rounded-full bg-gold" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-navy">
-                Chartered Accountants
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-10 lg:gap-12 items-center">
+          {/* Left Column */}
+          <div className="lg:col-span-7 space-y-3 md:space-y-7 animate-hero-fade-up">
+            <div className="inline-flex items-center gap-2 md:gap-2.5 px-2.5 py-1 md:px-3.5 md:py-1.5 rounded bg-white/10 border border-brand-light/40">
+              <span className="w-2 h-2 rounded-full bg-brand-light" />
+              <span className="text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] md:tracking-[0.2em] text-brand-light">
+                {companyData.tagline}
               </span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[68px] leading-[1.08] text-navy font-semibold tracking-tight text-balance">
-              Clarity in Numbers. <br />
-              <span className="font-normal italic text-charcoal">Confidence</span> in Decisions.
+            <h1 className="font-serif text-[26px] leading-[1.12] sm:text-4xl md:text-5xl md:leading-none lg:text-[58px] text-white font-semibold tracking-tight text-balance">
+              {companyData.heroHeadline}
             </h1>
 
-            {/* Supporting Text */}
-            <p className="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl font-light text-balance">
-              Professional accounting, taxation, audit and advisory services designed to help businesses, entrepreneurs and individuals move forward with unwavering certainty.
+            <p className="text-xs sm:text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
+              {companyData.heroDescription}
             </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded bg-navy text-ivory text-sm font-medium tracking-wide hover:bg-charcoal transition-all duration-200 shadow-sm group"
-              >
-                <span>Book a Consultation</span>
-                <ArrowRight className="w-4 h-4 text-gold group-hover:translate-x-1 transition-transform" />
-              </Link>
-
+            {/* Primary & Secondary CTAs */}
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2 md:gap-3.5 pt-0.5 md:pt-1">
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded bg-transparent text-navy text-sm font-medium tracking-wide hover:bg-beige/60 border border-borderLight transition-all duration-200"
+                prefetch={true}
+                className="inline-flex items-center justify-center gap-1.5 md:gap-2.5 px-3 md:px-7 py-2.5 md:py-3.5 rounded bg-brand text-white text-xs sm:text-sm font-semibold tracking-wide hover:bg-brand-hover transition-colors shadow-sm group"
               >
                 <span>Explore Our Services</span>
-                <ArrowUpRight className="w-4 h-4 text-mutedText" />
+                <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
+              </Link>
+
+              <Link
+                href="/contact"
+                prefetch={true}
+                className="inline-flex items-center justify-center gap-1.5 md:gap-2 px-3 md:px-7 py-2.5 md:py-3.5 rounded bg-white/10 text-white text-xs sm:text-sm font-semibold tracking-wide hover:bg-white/20 border border-white/25 transition-colors"
+              >
+                <span>Contact Our Team</span>
+                <ArrowUpRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-brand-light shrink-0" />
               </Link>
             </div>
 
-            {/* Editorial Footnote / Value Markers */}
-            <div className="pt-6 border-t border-borderLight/80 grid grid-cols-2 sm:grid-cols-2 gap-6 text-xs text-mutedText">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+            {/* Key Pillars & Direct Numbers */}
+            <div className="pt-3 md:pt-5 border-t border-white/15 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 md:gap-4 text-[11px] md:text-sm">
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-brand-light shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block text-navy font-semibold text-xs">Direct Partner Involvement</strong>
-                  <span className="text-charcoal/70">Personalized senior oversight on every engagement.</span>
+                  <strong className="block text-white font-semibold">
+                    MSME Financial Operations
+                  </strong>
+                  <span className="text-white/75 text-xs">
+                    {companyData.supportingTagline}
+                  </span>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <Award className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-navy font-semibold text-xs">Regulatory Rigour</strong>
-                  <span className="text-charcoal/70">Meticulous alignment with statutory standards.</span>
+
+              <div className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-brand-light shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <strong className="block text-white font-semibold">
+                    Speak Directly With a Partner
+                  </strong>
+                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-white/85">
+                    {companyData.partnerContacts.map((p) => (
+                      <a
+                        key={p.name}
+                        href={p.phoneHref}
+                        className="hover:text-brand-light underline decoration-brand-light/60 underline-offset-2 tabular-nums transition-colors"
+                      >
+                        {p.name.split(" ")[0]}: {p.phone}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right Column: Architectural / Office Imagery (5 cols) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 relative"
-          >
+          {/* Right Column: Business & Finance Visual */}
+          <div className="lg:col-span-5 animate-hero-scale-in">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Outer decorative frame */}
-              <div className="absolute -inset-2 rounded border border-gold/30 -z-10 translate-x-2 translate-y-2 hidden sm:block" />
+              <div className="absolute -inset-2 rounded-md border border-brand-light/35 -z-10 translate-x-2 translate-y-2 hidden sm:block" />
 
-              {/* Main Image Container */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded bg-navy shadow-xl border border-borderLight">
+              <div className="relative aspect-[2/1] md:aspect-[4/5] w-full overflow-hidden rounded-md bg-navy-800 shadow-xl border border-white/15">
                 <Image
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
-                  alt="Modern corporate financial architecture reflecting structural integrity and precision"
+                  src="/images/hero-finance-office.jpg"
+                  alt="Modern accounting and financial operations desk at MD & ASSOCIATE"
                   fill
                   priority
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
-                  className="object-cover transition-transform duration-700 hover:scale-105"
+                  quality={82}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 480px"
+                  className="object-cover"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy/25 to-transparent" />
 
-                {/* Subtle vignette gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent" />
-
-                {/* Floating Editorial Badge inside image */}
-                <div className="absolute bottom-6 left-6 right-6 p-4 rounded bg-ivory/95 backdrop-blur-md border border-borderLight shadow-lg">
+                <div className="absolute bottom-2 left-2 right-2 p-2 md:bottom-5 md:left-5 md:right-5 md:p-4 rounded bg-white/95 backdrop-blur-md border border-borderLight shadow-md">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded bg-navy text-gold flex items-center justify-center font-serif text-sm font-semibold border border-gold/40 shrink-0">
-                      M&S
+                    <div className="rounded bg-white p-1 border border-borderLight shrink-0 flex items-center justify-center">
+                      <Image
+                        src="/logos/md-logo.png"
+                        alt={`${companyData.name} logo`}
+                        width={75}
+                        height={56}
+                        className="h-7 w-auto object-contain"
+                      />
                     </div>
                     <div>
-                      <p className="text-xs font-serif font-semibold text-navy leading-snug">
-                        Mumbai Practice Headquarters
+                      <p className="text-sm font-serif font-bold text-navy leading-snug">
+                        {companyData.name}
                       </p>
-                      <p className="text-[10px] text-mutedText tracking-wider uppercase">
-                        Taxation • Assurance • Governance
+                      <p className="text-[11px] text-brand-dark uppercase tracking-wider font-medium">
+                        Accounting • Compliance • Financial Operations
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </motion.div>
-
+          </div>
         </div>
       </div>
     </section>

@@ -1,128 +1,121 @@
 import React from "react";
 import Link from "next/link";
-import {
-  ShieldCheck,
-  Scale,
-  FileSpreadsheet,
-  BookOpenCheck,
-  Briefcase,
-  Building2,
-  TrendingUp,
-  ArrowUpRight,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { services } from "@/data/services";
-
-// Helper map for icons
-const iconMap = {
-  ShieldCheck,
-  Scale,
-  FileSpreadsheet,
-  BookOpenCheck,
-  Briefcase,
-  Building2,
-  TrendingUp,
-};
+import ServiceIcon from "@/components/services/ServiceIcon";
 
 export default function ServicesPreview() {
   return (
-    <section className="py-20 sm:py-28 bg-beige/40 border-b border-borderLight">
+    <section className="py-6 md:py-24 bg-ice border-b border-borderLight">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-14 border-b border-borderLight">
-          <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold block">
-              OUR AREAS OF EXPERTISE
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 md:gap-6 pb-4 md:pb-12 border-b border-borderLight">
+          <div className="max-w-2xl space-y-1.5 md:space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-dark block">
+              Our Core Services
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-navy font-semibold leading-tight text-balance">
-              Professional expertise for every stage of your journey.
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[42px] text-navy font-semibold leading-tight text-balance">
+              Comprehensive Financial Solutions for Your Business
             </h2>
           </div>
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold transition-colors group shrink-0"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy hover:text-brand-dark transition-colors group shrink-0"
           >
-            <span>View All Practice Areas</span>
-            <ArrowRight className="w-4 h-4 text-gold group-hover:translate-x-1 transition-transform" />
+            <span>Explore All Services</span>
+            <ArrowRight className="w-4 h-4 text-brand-dark group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pt-12">
-          {services.map((service) => {
-            const Icon = iconMap[service.iconName] || Briefcase;
-
+        {/* 5 Service Cards Grid (2x2 + full-width 5th card on phones >=360px, 3x2 on desktop) */}
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-6 pt-4 md:pt-12">
+          {services.map((service, index) => {
+            const isLastService = index === services.length - 1;
             return (
-              <div
+              <Link
                 key={service.id}
-                className="group relative bg-ivory rounded p-8 border border-borderLight hover:border-gold/60 transition-all duration-300 hover:shadow-[0_12px_30px_-10px_rgba(16,33,43,0.08)] flex flex-col justify-between"
+                href={`/services/${service.slug}`}
+                className={`group bg-white rounded-md p-3 md:p-7 border border-borderLight hover:border-brand transition-all duration-300 hover:shadow-[0_10px_25px_-10px_rgba(52,44,88,0.12)] flex flex-col justify-between min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                  isLastService ? "min-[360px]:col-span-2 md:col-span-1" : ""
+                }`}
               >
                 <div>
-                  {/* Top Bar: Icon + Number */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded bg-beige/80 border border-borderLight flex items-center justify-center text-navy group-hover:bg-navy group-hover:text-gold group-hover:border-navy transition-all duration-300">
-                      <Icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between mb-2 md:mb-5">
+                    <div className="w-8 h-8 md:w-11 md:h-11 rounded bg-ice border border-borderLight flex items-center justify-center text-brand-dark group-hover:bg-brand group-hover:text-white group-hover:border-brand transition-colors">
+                      <ServiceIcon name={service.iconName} className="w-4 h-4 md:w-5 md:h-5" />
                     </div>
-                    <span className="font-mono text-xs text-mutedText/60 tracking-wider">
+                    <span className="font-mono text-[11px] md:text-xs text-mutedText font-medium">
                       {service.number}
                     </span>
                   </div>
 
-                  {/* Title */}
-                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-navy mb-3 group-hover:text-gold transition-colors">
+                  <h3 className="font-serif text-[15px] leading-snug md:text-2xl font-semibold text-navy mb-1 md:mb-2.5 group-hover:text-brand-dark transition-colors">
                     {service.name}
                   </h3>
 
-                  {/* Description */}
-                  <p className="text-sm text-charcoal/70 leading-relaxed font-light mb-6">
+                  <p className="text-[11px] sm:text-sm text-charcoal/85 leading-snug sm:leading-relaxed mb-2 md:mb-5">
                     {service.shortDescription}
                   </p>
+
+                  <ul className="space-y-1 md:space-y-2 mb-2.5 md:mb-6 pt-2 md:pt-4 border-t border-borderLight/70">
+                    {service.includedServices.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-1.5 md:gap-2 text-[10px] leading-tight md:text-xs text-charcoal/90"
+                      >
+                        <Check className="w-3 h-3 md:w-3.5 md:h-3.5 text-brand-dark shrink-0 mt-0.5" />
+                        <span className="break-words min-w-0">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Card Action Link */}
-                <div className="pt-4 border-t border-borderLight/60">
-                  <Link
-                    href={`/services#${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy group-hover:text-gold transition-colors"
-                  >
-                    <span>Read Details</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </Link>
+                <div className="pt-2 md:pt-4 border-t border-borderLight/70">
+                  <span className="inline-flex items-center gap-1 md:gap-1.5 text-[11px] md:text-xs font-semibold uppercase tracking-wider text-navy group-hover:text-brand-dark transition-colors py-1 md:py-0">
+                    <span>Learn More</span>
+                    <ArrowUpRight className="w-3 h-3 md:w-3.5 md:h-3.5 text-brand-dark group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </span>
                 </div>
-              </div>
+              </Link>
             );
           })}
 
-          {/* Consultation Promo Card (Fill grid nicely to 8 slots or balanced layout) */}
-          <div className="bg-navy rounded p-8 border border-borderDark flex flex-col justify-between text-ivory relative overflow-hidden md:col-span-2 lg:col-span-2">
-            <div className="absolute -right-8 -bottom-8 w-48 h-48 rounded-full bg-gold/10 pointer-events-none blur-2xl" />
-
-            <div className="space-y-4 max-w-xl relative z-10">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold block">
-                TAILORED ENGAGEMENTS
+          {/* 6th slot: Balanced CTA card inside grid */}
+          <div className="min-[360px]:col-span-2 md:col-span-1 bg-navy rounded-md p-3.5 md:p-7 border border-navy-600 border-t-4 border-t-brand text-white flex flex-col justify-between shadow-sm">
+            <div className="space-y-1.5 md:space-y-4">
+              <span className="text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.16em] md:tracking-[0.22em] text-brand-light block">
+                Tailored Engagement
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-white leading-snug">
-                Need specialized financial or compliance counsel?
+              <h3 className="font-serif text-base leading-snug md:text-2xl md:leading-snug font-semibold text-white">
+                Need a structured plan for your business?
               </h3>
-              <p className="text-sm text-ivory/70 leading-relaxed font-light">
-                We design custom advisory engagements tailored to your entity&apos;s corporate structure, industry nuances, and compliance calendar.
+              <p className="text-[11px] sm:text-sm text-white/80 leading-snug sm:leading-relaxed">
+                Whether you need full-charge bookkeeping, payroll management, GST &amp; statutory compliance, or e-commerce reconciliations, we build support around your operations.
               </p>
             </div>
 
-            <div className="pt-8 relative z-10">
+            <div className="pt-3 md:pt-6">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded bg-gold text-navy text-xs sm:text-sm font-semibold tracking-wide hover:bg-gold-light transition-colors"
+                className="w-full inline-flex items-center justify-center gap-1.5 md:gap-2 px-3 md:px-5 py-2.5 md:py-3 rounded bg-brand text-white text-[11px] sm:text-sm font-semibold hover:bg-brand-hover transition-colors text-center"
               >
-                <span>Schedule an Initial Consultation</span>
+                <span>Discuss Your Requirements</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
-
         </div>
 
+        {/* Dedicated Bottom CTA */}
+        <div className="mt-12 text-center">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition-colors shadow-sm"
+          >
+            <span>Discuss Your Requirements</span>
+            <ArrowRight className="w-4 h-4 text-white" />
+          </Link>
+        </div>
       </div>
     </section>
   );

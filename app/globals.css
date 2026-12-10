@@ -4,19 +4,19 @@
 
 @layer base {
   :root {
-    --background: #F7F4ED;
-    --foreground: #1B252A;
-    --navy: #10212B;
-    --charcoal: #1B252A;
-    --ivory: #F7F4ED;
-    --gold: #B58A3A;
-    --beige: #EDE8DD;
-    --text-muted: #5F625F;
-    --border-light: #E5DFD3;
+    --background: #FFFFFF;
+    --foreground: #262936;
+    --navy: #342C58;
+    --brand-cyan: #00A0E3;
+    --brand-cyan-dark: #0070A3;
+    --ice: #F2F8FC;
+    --text-muted: #54596E;
+    --border-light: #DCE8F2;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     background-color: var(--background);
     color: var(--foreground);
     text-rendering: optimizeLegibility;
@@ -25,14 +25,14 @@
   }
 
   body {
-    background-color: #F7F4ED;
-    color: #1B252A;
+    background-color: #FFFFFF;
+    color: #262936;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {
-    background-color: #B58A3A;
+    background-color: #00A0E3;
     color: #FFFFFF;
   }
 }
@@ -42,20 +42,56 @@
     text-wrap: balance;
   }
 
-  .border-editorial {
-    border-color: #E5DFD3;
+  .bg-navy-hero {
+    background: linear-gradient(135deg, #342C58 0%, #272144 65%, #1E1936 100%);
   }
 
-  .border-editorial-dark {
-    border-color: rgba(255, 255, 255, 0.12);
+  .animate-hero-fade-up {
+    animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .bg-ivory-gradient {
-    background: linear-gradient(180deg, #F7F4ED 0%, #EDE8DD 100%);
+  .animate-hero-scale-in {
+    animation: heroScaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 4.75rem;
   }
 
-  .bg-navy-gradient {
-    background: linear-gradient(180deg, #10212B 0%, #0A151C 100%);
+  .animate-hero-fade-up,
+  .animate-hero-scale-in {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-fade-up,
+  .animate-hero-scale-in {
+    animation: none;
   }
 }
 
@@ -65,14 +101,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F7F4ED;
+  background: #F2F8FC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D8D2C4;
+  background: #BDD7EA;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B58A3A;
+  background: #00A0E3;
 }

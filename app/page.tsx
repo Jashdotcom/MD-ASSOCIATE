@@ -1,43 +1,40 @@
 import React from "react";
+import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import TrustStrip from "@/components/home/TrustStrip";
 import AboutPreview from "@/components/home/AboutPreview";
 import ServicesPreview from "@/components/home/ServicesPreview";
-import PartnersPreview from "@/components/home/PartnersPreview";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
-import Process from "@/components/home/Process";
-import Industries from "@/components/home/Industries";
-import CTASection from "@/components/home/CTASection";
+import PartnersPreview from "@/components/home/PartnersPreview";
+import ContactSection from "@/components/home/ContactSection";
+import { companyData } from "@/data/company";
+
+export const metadata: Metadata = {
+  title: `${companyData.name} | Accounting, Compliance & Financial Operations for MSMEs`,
+  description: companyData.introduction,
+};
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero Section */}
+      {/* Section 1 (Top Contact Bar) is rendered in the global header above */}
+
+      {/* Section 2: Hero Section */}
       <Hero />
 
-      {/* 2. Trust Strip */}
-      <TrustStrip />
-
-      {/* 3. About Preview */}
+      {/* Section 3: Introduction / About Us */}
       <AboutPreview />
 
-      {/* 4. Services Grid Preview */}
+      {/* Section 4: Our Core Services */}
       <ServicesPreview />
 
-      {/* 5. Founding Partners Preview */}
-      <PartnersPreview />
-
-      {/* 6. Why Choose Us */}
+      {/* Section 5: Why Choose MD & ASSOCIATE? */}
       <WhyChooseUs />
 
-      {/* 7. Four-Step Process */}
-      <Process />
+      {/* Section 8: Our Partners */}
+      <PartnersPreview />
 
-      {/* 8. Industries & Clientele */}
-      <Industries />
-
-      {/* 9. Final CTA */}
-      <CTASection />
+      {/* Section 12: Contact Form */}
+      <ContactSection />
     </>
   );
 }

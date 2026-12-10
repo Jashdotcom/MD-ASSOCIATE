@@ -1,63 +1,74 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { firmData } from "@/data/firm";
+import { ArrowLeft, Phone } from "lucide-react";
+import { companyData } from "@/data/company";
 
-export const metadata = {
-  title: "Privacy Policy | Mehta & Shah Chartered Accountants",
-  description: "Privacy Policy and data protection standards of Mehta & Shah Chartered Accountants.",
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: `Privacy Policy for ${companyData.name}.`,
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="py-20 sm:py-28 bg-ivory">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="py-8 md:py-24 bg-ice">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 md:space-y-8">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-mutedText hover:text-navy transition-colors"
         >
-          <ArrowLeft className="w-4 h-4 text-gold" />
+          <ArrowLeft className="w-4 h-4 text-brand-dark" />
           <span>Back to Home</span>
         </Link>
 
-        <div className="space-y-4">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-gold block">
-            LEGAL & COMPLIANCE
+        <div className="space-y-2 md:space-y-3">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-dark block">
+            Website Information
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-navy">
+          <h1 className="font-serif text-3xl md:text-5xl font-semibold text-navy">
             Privacy Policy
           </h1>
-          <p className="text-xs text-mutedText">Last updated: October 2026</p>
         </div>
 
-        <div className="space-y-6 text-sm text-charcoal/80 leading-relaxed font-light">
+        <div className="bg-white rounded-md p-5 md:p-9 border border-borderLight space-y-4 md:space-y-6 text-sm md:text-base text-charcoal/85 leading-relaxed">
           <p>
-            Mehta & Shah Chartered Accountants (&quot;the Firm&quot;) is committed to upholding the confidentiality, integrity, and security of all client information entrusted to us in the course of our professional engagements.
+            {companyData.name} respects the privacy of visitors and businesses who reach out to us regarding accounting, payroll, statutory compliance, and financial operations services.
           </p>
 
-          <h2 className="font-serif text-2xl font-semibold text-navy pt-4">
-            1. Information We Collect
+          <h2 className="font-serif text-2xl font-semibold text-navy pt-2">
+            1. Information Provided Through Inquiries
           </h2>
           <p>
-            We collect personal and corporate information provided voluntarily through consultation requests, client onboarding documents, and correspondence. This includes contact information, identification proofs, and financial records necessary for statutory taxation, audit, and regulatory compliance.
+            When you submit details through our inquiry form or contact our partners directly, information such as your name, business name, contact number, email address, and service requirement is used solely to understand and respond to your inquiry.
           </p>
 
-          <h2 className="font-serif text-2xl font-semibold text-navy pt-4">
-            2. Professional Confidentiality
+          <h2 className="font-serif text-2xl font-semibold text-navy pt-2">
+            2. Confidentiality
           </h2>
           <p>
-            As Chartered Accountants governed by the Institute of Chartered Accountants of India (ICAI) Code of Ethics, we maintain strict confidentiality regarding all client affairs. We do not disclose client data to third parties except where required by applicable laws or regulatory authorities.
+            We treat business and personal financial details shared during client discussions with strict confidentiality and do not sell or distribute contact details to unrelated third parties.
           </p>
 
-          <h2 className="font-serif text-2xl font-semibold text-navy pt-4">
-            3. Contact Information
+          <h2 className="font-serif text-2xl font-semibold text-navy pt-2">
+            3. Contact
           </h2>
           <p>
-            For any queries regarding our data handling or privacy standards, please write to us at{" "}
-            <a href={`mailto:${firmData.contact.email}`} className="text-gold font-medium hover:underline">
-              {firmData.contact.email}
-            </a>.
+            For questions regarding your inquiry information, please contact our partners directly:
           </p>
+          <div className="flex flex-wrap gap-4 pt-1">
+            {companyData.partnerContacts.map((contact) => (
+              <a
+                key={contact.name}
+                href={contact.phoneHref}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-ice-light border border-borderLight text-sm font-semibold text-navy hover:border-brand transition-colors tabular-nums"
+              >
+                <Phone className="w-3.5 h-3.5 text-brand-dark" />
+                <span>
+                  {contact.name}: {contact.phone}
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </div>
