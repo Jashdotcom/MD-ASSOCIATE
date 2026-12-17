@@ -163,13 +163,7 @@ Vercel automatically starts a new production deployment after changes are pushed
 - Production rate limiting is configured to fail closed if its required Redis service is unavailable.
 - SMTP and Redis credentials must remain private.
 
-## Business Contact
 
-**MD & ASSOCIATE**
-
-Kandivali East, Mumbai, Maharashtra, India.
-
-Email: md.associate1717@gmail.com
 
 Website: https://md-associate.vercel.app/
 
